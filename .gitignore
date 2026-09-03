@@ -12,6 +12,8 @@ htmlcov/
 .env.*
 !.env.example
 
+.claude/scientific-figure-memory/
+**/.claude/scientific-figure-memory/
 .codex/scientific-figure-memory/
 **/.codex/scientific-figure-memory/
 

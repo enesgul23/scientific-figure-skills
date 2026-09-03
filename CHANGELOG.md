@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.9.0 (unified repository) - 2026-09-04
+
+- Consolidated the Codex skill suite and its Claude Code port into one repository with two platform packages: `claude-code/` and `codex/`.
+- Claude Code package: single-line `SKILL.md` frontmatter with trigger phrases, Claude Code runtime mapping, no `agents/openai.yaml`, `manifest.json` kind `claude_code_skill`, 38 `/fig:<name>` slash commands under `claude-commands/fig/`, default project memory under `.claude/scientific-figure-memory/`.
+- Codex package: unchanged Codex-native skill (`agents/openai.yaml`, `$scientific-figure-suite` invocation, `.codex/scientific-figure-memory/`).
+- Added root installers `install.sh` (Linux, macOS, WSL) and `install.ps1` (Windows) with `--platform claude|codex|all`.
+- Release metadata (`VERSION`, `CITATION.cff`, `README.md`) moved to the repository root; `validate_repo_hygiene.py` resolves it from either the package root or its parent.
+- Shell helpers resolve the repository root safely when the skill is installed outside a git checkout.
+- CI validates both packages in a matrix.
+
 ## 0.9.0 - 2026-05-20
 
 - Added Agentic Orchestration Runtime for dry-run runbooks, next-action selection, resume planning, and guarded execution.

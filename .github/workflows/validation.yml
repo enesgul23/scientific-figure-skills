@@ -9,6 +9,11 @@ on:
 jobs:
   validate:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        platform: [claude-code, codex]
+    name: validate (${{ matrix.platform }})
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
@@ -23,8 +28,10 @@ jobs:
           python -m pip install --upgrade pip
           python -m pip install -r requirements-dev.txt
 
-      - name: Check shell helper syntax
-        run: bash -n skills/scientific-figure-suite/scripts/bin/*.sh
+      - name: Check shell helper and installer syntax
+        run: |
+          bash -n install.sh
+          bash -n ${{ matrix.platform }}/skills/scientific-figure-suite/scripts/bin/*.sh
 
       - name: Run full validation
-        run: python quick_validate.py
+        run: python ${{ matrix.platform }}/quick_validate.py

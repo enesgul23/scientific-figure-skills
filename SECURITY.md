@@ -17,7 +17,8 @@ private datasets, credentials, API keys, unpublished manuscript material, or
 downloaded external data. Project-local runtime memory belongs under:
 
 ```text
-.codex/scientific-figure-memory/
+.claude/scientific-figure-memory/   # Claude Code
+.codex/scientific-figure-memory/    # Codex
 ```
 
-The `.gitignore` excludes that path by default.
+The `.gitignore` excludes both paths by default.
