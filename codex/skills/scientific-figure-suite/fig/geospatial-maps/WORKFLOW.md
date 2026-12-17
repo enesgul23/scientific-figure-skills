@@ -34,7 +34,13 @@ Produce map figure specification, cartographic requirements, code outline or run
 1. Verify CRS for every spatial layer.
 2. Identify layer types: vector, raster, point station, boundary, basemap, or model output.
 3. Choose map encoding and color ramp appropriate to the mapped variable.
-4. Add scale bar, legend, units, source, projection, and north arrow when appropriate.
+4. Frame and furnish the map following `shared/map_furniture_protocol.md`: degree-minute
+   graticule on the frame with a points-based double neat-line (no Easting/Northing axes);
+   north arrow, scale bar and colorbar stacked in one corner with no backing box (white text
+   halo instead); legend with an opaque frame in the emptiest other corner; inset locator
+   hanging off the upper-right corner; furniture never covers evidence; panel titles at equal
+   distance from their frames; one font family and size scale. Use
+   `assets/map_elements/map_elements.py`.
 5. Use direct station labels only for a small controlled subset with collision
    checks; use indexed labels, inset tables, or legends for dense station sets.
 6. Use inset maps when geographic context is otherwise unclear.
@@ -49,6 +55,13 @@ Produce map figure specification, cartographic requirements, code outline or run
 - basemap licensing/source is not hidden
 - direct station labels are sparse, controlled, and collision-checked
 - colorbar labels and spacing are checked before final multi-panel composition
+- furniture block (north arrow above scale bar above colorbar) is stacked in one corner
+  without a backing box; the legend sits in the emptiest other corner; the inset hangs off the
+  upper-right corner; zero evidence markers, labels or boundary segments are covered
+- graticule labelled in degrees-minutes, neat-line gaps identical on all sides (points-based),
+  no metre axis titles
+- panel titles sit at the same distance above their outermost frame line
+- typography follows one family and one modular size scale across the map set
 
 ## Failure Modes
 
@@ -58,6 +71,10 @@ Produce map figure specification, cartographic requirements, code outline or run
 - choropleth bins distort interpretation
 - raster resolution is insufficient for the target output
 - station labels overlap or crowd map evidence
+- legend, colorbar, scale bar or north arrow scattered across corners or covering data
+- translucent plate behind the furniture block; Easting/Northing axes instead of a graticule
+- neat-line gaps or title offsets that differ between sides or panels
+- mixed font families or ad-hoc font sizes
 
 ## Memory Integration
 

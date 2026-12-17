@@ -67,11 +67,12 @@ project-root/
 12. `scripts/audit_render_quality.py` records visual regression and render-quality evidence.
 13. `scripts/audit_multipanel_layout.py` records optical-grid, colorbar, semantic color, and direct-label layout evidence.
 14. `scripts/select_text_profile.py`, `scripts/audit_text_layout.py`, and `scripts/repair_text_layout.py` select domain terminology, audit text geometry, and repair crowded labels.
-15. `scripts/build_pipeline_dashboard.py` summarizes active stage, blockers, latest artifacts, and next actions.
-16. `scripts/build_agentic_runbook.py` and `scripts/advance_agentic_runbook.py` create dry-run runbooks and next-action reports from memory and audit state.
-17. `scripts/bin/*.sh` wraps validation, doctor, agentic plan, next-action, release-check, and generated-cache cleanup flows.
-18. `figure-auditor` and shared compliance checks gate final packaging.
-19. `export-packager` creates or describes files and manifest.
+15. `shared/map_furniture_protocol.md` and `assets/map_elements/map_elements.py` define and implement map frame, furniture, legend, inset, and typography rules for maps.
+16. `scripts/build_pipeline_dashboard.py` summarizes active stage, blockers, latest artifacts, and next actions.
+17. `scripts/build_agentic_runbook.py` and `scripts/advance_agentic_runbook.py` create dry-run runbooks and next-action reports from memory and audit state.
+18. `scripts/bin/*.sh` wraps validation, doctor, agentic plan, next-action, release-check, and generated-cache cleanup flows.
+19. `figure-auditor` and shared compliance checks gate final packaging.
+20. `export-packager` creates or describes files and manifest.
 
 ## Library Intelligence Runtime
 

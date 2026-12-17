@@ -42,6 +42,10 @@ plan, external data plan validation, v0.7 multi-panel layout audit behavior,
 and v0.8 text layout audit and repair behavior.
 v0.9 validation also covers agentic runbook construction, next-action dry runs,
 shell helper syntax, shell doctor smoke tests, and repository hygiene checks.
+The map furniture reference module (`assets/map_elements/map_elements.py`) is
+smoke-tested with pyproj blocked (typography, corner ranking, opaque legend,
+furniture block placement, clear ImportError from the graticule) and, when
+pyproj is installed, for degree-minute graticule frame labels.
 
 Shell helper checks:
 

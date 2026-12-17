@@ -117,6 +117,7 @@ internal workflows that are deliberately not registered as separate skills.
   assets/style_tokens/             # Estimated journal style token profiles
   assets/panel_layout_templates/   # Multi-panel layout templates
   assets/text_profiles/            # Bundled domain terminology profiles
+  assets/map_elements/             # Map furniture, graticule, and inset reference module
   scripts/                         # 53 Python runtime, validation, memory, and audit scripts
   scripts/bin/                     # POSIX shell helpers
   tests/                           # Sample fixtures, smoke prompts, expected routing
@@ -415,6 +416,12 @@ and colorbar and axis-label policies. Registered chart types:
 Additional starter templates (calibration plot, survival plot, volcano plot,
 heatmap, geospatial map, residual diagnostic panel, multipanel composer, text
 layout) are provided under `assets/render_templates/` for adaptation.
+
+`assets/map_elements/map_elements.py` is the reference implementation of
+`shared/map_furniture_protocol.md`, the layout rules applied to every map: a
+degree-minute graticule frame with a points-based neat-line, one unboxed furniture
+block (north arrow, scale bar, colorbar), an opaque legend, an inset locator that
+hangs off the upper-right corner, evidence-clearance checks, and one typography scale.
 
 Further assets include estimated style token profiles for Nature, Science,
 Cell, The Lancet, NEJM, JAMA, and a universal high-impact profile
