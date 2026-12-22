@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+- Added `shared/map_furniture_protocol.md`: mandatory GIS-layout rules for every map (degree-minute graticule frame with a points-based neat-line, one unboxed furniture block of north arrow, scale bar and colorbar, opaque legend, inset locator hanging off the upper-right corner, evidence-clearance checks, equal title offsets, one typography scale) with geospatial quality gates.
+- Added `assets/map_elements/map_elements.py` and its README, the matplotlib reference implementation of the protocol; pyproj is imported lazily, so only `add_graticule()` and `add_inset_locator()` need it.
+- `geospatial-maps` workflow and `cartographic_design_agent` now apply the protocol (furniture and frame steps, `furniture_plan` and `frame_plan` outputs, quality gates, failure modes); `SKILL.md`, `manifest.json` `shared_protocols`, architecture, validation docs, and README list the new files.
+- Both `quick_validate.py` scripts smoke-test `map_elements` with pyproj blocked, and the graticule when pyproj is installed.
+- Applied identically to the Claude Code and Codex packages.
+
 ## 0.9.0 (unified repository) - 2026-09-04
 
 - Consolidated the Codex skill suite and its Claude Code port into one repository with two platform packages: `claude-code/` and `codex/`.

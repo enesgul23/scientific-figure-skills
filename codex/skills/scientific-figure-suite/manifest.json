@@ -86,7 +86,8 @@
     "external_data_decision_protocol",
     "multipanel_layout_quality_protocol",
     "text_layout_quality_protocol",
-    "agentic_orchestration_protocol"
+    "agentic_orchestration_protocol",
+    "map_furniture_protocol"
   ],
   "root_guides": [
     "MODE_REGISTRY.md",

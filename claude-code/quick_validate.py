@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import importlib.util
 import json
 import os
 import shutil
@@ -259,6 +260,82 @@ def prepare_v04_memory_copy(source: Path, target: Path) -> None:
     manifest["files"].pop("agentic_task_queue", None)
     manifest["files"].pop("agentic_run_history", None)
     manifest_path.write_text(json.dumps(manifest_data, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+
+
+MAP_ELEMENTS_SETUP = """\
+import sys
+from pathlib import Path
+
+sys.dont_write_bytecode = True
+sys.path.insert(0, str(Path.cwd() / "assets" / "map_elements"))
+
+import matplotlib
+
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+import numpy as np
+
+
+def utm_axes():
+    fig, ax = plt.subplots(figsize=(5, 4), dpi=100)
+    ax.set_xlim(500000, 560000)
+    ax.set_ylim(4100000, 4150000)
+    return fig, ax
+"""
+
+MAP_ELEMENTS_FURNITURE_SMOKE = MAP_ELEMENTS_SETUP + """
+sys.modules["pyproj"] = None  # the furniture helpers must import and run without pyproj
+import map_elements as me
+
+me.apply_typography()
+fig, ax = utm_axes()
+xx, yy = np.meshgrid(np.linspace(500000, 560000, 30), np.linspace(4100000, 4150000, 25))
+mesh = ax.pcolormesh(xx, yy, np.hypot(xx - 530000, yy - 4125000), shading="auto")
+evidence = np.array([[505000, 4145000], [510000, 4140000], [555000, 4146000]])
+ax.scatter(evidence[:, 0], evidence[:, 1], label="Stations")
+corners, scores = me.best_corners(ax, evidence)
+assert corners[:2] == ["lower left", "lower right"] and scores["upper left"] == 2.0, (corners, scores)
+legend = me.style_legend(ax.legend(loc=corners[0]))
+assert legend.get_frame().get_alpha() == 1.0
+x0, y0, x1, y1 = me.add_map_furniture(ax, mesh, "Elevation (m)", loc=corners[1], length_km=20, segments=(0, 5, 10, 20))
+assert 530000 <= x0 < x1 <= 560000 and 4100000 <= y0 < y1 <= 4125000, (x0, y0, x1, y1)
+try:
+    me.add_graticule(ax, "EPSG:32616")
+except ImportError as exc:
+    assert "pyproj" in str(exc), exc
+else:
+    raise AssertionError("add_graticule must raise ImportError when pyproj is missing")
+fig.savefig(sys.argv[1], dpi=100)
+print("map_elements furniture smoke passed:", corners[0], "legend,", corners[1], "furniture block")
+"""
+
+MAP_ELEMENTS_GRATICULE_SMOKE = MAP_ELEMENTS_SETUP + """
+import map_elements as me
+
+fig, ax = utm_axes()
+labels = [artist.get_text() for artist in me.add_graticule(ax, "EPSG:32616", dlon_min=15, dlat_min=15)]
+assert len(labels) >= 4 and all("\\u00b0" in label for label in labels), labels
+assert len(ax.get_xticks()) == 0 and len(ax.get_yticks()) == 0
+fig.savefig(sys.argv[1], dpi=100)
+print("map_elements graticule smoke passed:", len(labels), "frame labels")
+"""
+
+
+def run_map_elements_smoke(env: dict[str, str]) -> int:
+    failures = 0
+    with tempfile.TemporaryDirectory(prefix="sfs-map-elements-") as raw_temp:
+        temp_dir = Path(raw_temp)
+        checks = [("furniture", MAP_ELEMENTS_FURNITURE_SMOKE)]
+        if importlib.util.find_spec("pyproj") is not None:
+            checks.append(("graticule", MAP_ELEMENTS_GRATICULE_SMOKE))
+        else:
+            print("[WARN] pyproj not installed; map_elements graticule smoke test skipped")
+        for name, code in checks:
+            script = temp_dir / f"map_elements_{name}_smoke.py"
+            script.write_text(code, encoding="utf-8")
+            ok, _ = run_command([str(script), str(temp_dir / f"map_elements_{name}.png")], env)
+            failures += 0 if ok else 1
+    return failures
 
 
 def run_runtime_smoke(env: dict[str, str]) -> int:
@@ -632,6 +709,7 @@ def main() -> int:
         ok, _ = run_command(command, env)
         failures += 0 if ok else 1
     failures += run_runtime_smoke(env)
+    failures += run_map_elements_smoke(env)
     if shutil.which("bash"):
         for command in [
             "bash -n scripts/bin/*.sh",

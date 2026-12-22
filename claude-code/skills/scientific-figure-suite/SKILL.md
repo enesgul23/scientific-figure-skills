@@ -361,6 +361,8 @@ Use `shared/` for cross-workflow contracts and gates:
 - `shared/figure_set_submission_runtime.md` defines v0.4 figure set manifests, package indexing, cross-figure consistency, and readiness gates.
 - `shared/external_data_decision_protocol.md` defines when external data can be proposed and what provenance is required.
 - `shared/multipanel_layout_quality_protocol.md` defines v0.7 optical-grid, colorbar, semantic color, and direct-label layout rules.
+- `shared/map_furniture_protocol.md` defines mandatory GIS-layout rules for every map: graticule frame with points-based neat-line, no-box furniture block (north arrow / scale bar / colorbar), opaque legend,
+  overhanging inset locator, evidence-clearance checks, equal title offsets, and typography; reference code in `assets/map_elements/map_elements.py`.
 - `shared/text_layout_quality_protocol.md` defines v0.8 text overlap, clipping, colorbar-title, and terminology layout rules.
 - `shared/agentic_orchestration_protocol.md` defines v0.9 dry-run runbooks, next-action selection, shell helpers, and execution gates.
 - `assets/render_registry/render_registry.json` defines chart-type to renderer and dependency mappings.
